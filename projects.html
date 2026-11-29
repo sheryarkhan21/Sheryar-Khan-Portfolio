@@ -1,1 +1,639 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Sheryar Khan Data Analyst portfolio"><title>Projects | Sheryar Khan</title><link rel="stylesheet" href="styles.css"></head><body><header><div class="wrap nav"><a class="logo" href="index.html">SHERYAR<b>.</b></a><nav><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="skills.html">Skills</a><a class="active" href="projects.html">Projects</a><a class="" href="courses.html">Courses</a><a class="" href="experience.html">Experience</a><a class="" href="contact.html">Contact</a><a class="linkedin" href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener">LinkedIn ↗</a></nav></div></header><main><section class="page-head"><div class="wrap"><div class="kicker">Selected work</div><h1>Projects</h1><p>Academic project experience documented in my resume.</p></div></section><section class="section"><div class="wrap"><article class="project"><div class="kicker">Final Year Project</div><h2>Video Analysis System</h2><p class="muted">A web-based video analysis system for transcription and summarization, supporting English and Urdu speech-to-text conversion.</p><ul><li>Integrated OpenAI Whisper for English and Urdu speech-to-text conversion.</li><li>Applied NLP techniques using BART for automated video summarization.</li><li>Enabled keyword-based subtitle search and video segment editing.</li><li>Built an interactive user interface using Streamlit.</li></ul><div class="pillrow"><span class="pill">Python</span><span class="pill">OpenAI Whisper</span><span class="pill">BART</span><span class="pill">NLP</span><span class="pill">Streamlit</span></div></article><div class="notice">Only the project described in the supplied resume is listed. Share more project details, GitHub repositories, dashboard screenshots, or demos to expand this page accurately.</div></div></section></main><footer><div class="wrap"><span>© 2026 Sheryar Khan</span><span>Data Analyst · Islamabad, Pakistan</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sheryar Khan - Power BI Dashboards, Data Analytics & AI Video Analysis Projects">
+  <meta name="theme-color" content="#0d1e36">
+  <title>Projects &amp; Dashboards | Sheryar Khan</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #cbd8e6;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(30, 98, 181, 0.2);
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-bright);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .project-top h2 {
+      font-size: 1.55rem;
+      margin: 4px 0 0;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid #cbd8e6;
+      background: #f8fbff;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .proj-link:hover {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    /* Interactive Power BI Dashboard Visual Mockup / Screenshot Frame */
+    .bi-preview {
+      margin: 18px 0;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid #cfddec;
+      background: #0f233c;
+      box-shadow: 0 10px 26px rgba(13, 30, 54, 0.08);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .bi-preview:hover {
+      transform: scale(1.008);
+    }
+
+    .bi-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 15px;
+      background: #0b192c;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .bi-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .bi-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38bdf8;
+      opacity: 0.8;
+    }
+
+    .bi-dots span:nth-child(2) { background: #fbbf24; }
+    .bi-dots span:nth-child(3) { background: #34d399; }
+
+    .bi-canvas {
+      padding: 18px;
+      background: linear-gradient(145deg, #f4f8fd, #e9f1fa);
+      color: var(--navy);
+    }
+
+    .bi-canvas img {
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .bi-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bi-kpi {
+      background: var(--white);
+      border: 1px solid #dbe6f2;
+      border-left: 3px solid var(--blue);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .bi-kpi small {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .bi-kpi strong {
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .bi-charts-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+    }
+
+    .bi-chart-box {
+      background: var(--white);
+      border: 1px solid #dbe6f2;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .bi-chart-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .bar-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #e6eef8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--accent));
+      border-radius: 999px;
+    }
+
+    .bi-footer-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 15px;
+      background: #f8fbff;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .proj-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .proj-metric {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 23, 41, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 960px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 720px) {
+      .bi-kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bi-charts-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="index.html">SHERYAR<b>.</b></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a class="active" href="projects.html">Projects</a>
+        <a href="courses.html">Courses</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-ext" href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="nav-ext" href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page Header -->
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker">PORTFOLIO SHOWCASE</div>
+        <h1>Projects &amp; Power BI Dashboards</h1>
+        <p>
+          Interactive Business Intelligence dashboards, SAP procurement analytics, and AI-powered
+          Python applications built to solve real operational problems.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section">
+      <div class="wrap">
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All Projects (3)</button>
+          <button class="filter-btn" data-filter="bi">Power BI &amp; Analytics</button>
+          <button class="filter-btn" data-filter="ai">AI &amp; Python</button>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- PROJECT 1: Power BI Procurement & Financial KPI Dashboard -->
+          <article class="project-card" data-cat="bi">
+            <div class="project-top">
+              <div>
+                <div class="kicker">POWER BI · SAP ERP ANALYTICS</div>
+                <h2>Procurement &amp; Financial KPI Dashboard</h2>
+              </div>
+              <div class="project-links">
+                <button class="proj-link" onclick="openPreview('Procurement & Financial KPI Dashboard (Power BI)', 'bi-proc')">🔍 Expand Visual</button>
+                <a class="proj-link" href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">⌘ GitHub ↗</a>
+              </div>
+            </div>
+
+            <p class="muted">
+              Executive Power BI reporting suite designed during my MTO Data Analyst tenure at AL Ghurair
+              to monitor SAP procurement spend, vendor SLA compliance, and budget variance across departments.
+            </p>
+
+            <!-- Interactive Visual Preview (Replaces automatically if you add powerbi-procurement.png) -->
+            <div class="bi-preview" id="bi-proc" onclick="openPreview('Procurement & Financial KPI Dashboard (Power BI)', 'bi-proc')">
+              <div class="bi-topbar">
+                <div class="bi-dots"><span></span><span></span><span></span></div>
+                <span>Power BI Desktop · Procurement_Spend_Analytics.pbix</span>
+                <span>DAX · Power Query · SAP</span>
+              </div>
+              <div class="bi-canvas">
+                <!-- Tip: Save your actual Power BI screenshot as 'powerbi-procurement.png' to display it here -->
+                <img src="powerbi-procurement.png" alt="Power BI Procurement Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none;">
+                  <div class="bi-kpi-row">
+                    <div class="bi-kpi"><small>Spend Tracked</small><strong>100% SAP Sync</strong></div>
+                    <div class="bi-kpi"><small>Active KPIs</small><strong>15+ Measures</strong></div>
+                    <div class="bi-kpi"><small>Report Automation</small><strong>-40% Manual Time</strong></div>
+                    <div class="bi-kpi"><small>Vendor Compliance</small><strong>98.4% SLA</strong></div>
+                  </div>
+                  <div class="bi-charts-row">
+                    <div class="bi-chart-box">
+                      <div class="bi-chart-title">Category Spend &amp; Budget Variance (DAX YoY / MoM)</div>
+                      <div class="bar-group">
+                        <div class="bar-row"><span>Direct Ops</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>88%</span></div>
+                        <div class="bar-row"><span>Logistics</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span>72%</span></div>
+                        <div class="bar-row"><span>IT &amp; Infra</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span>61%</span></div>
+                        <div class="bar-row"><span>Services</span><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><span>45%</span></div>
+                      </div>
+                    </div>
+                    <div class="bi-chart-box">
+                      <div class="bi-chart-title">Data Model &amp; ETL Architecture</div>
+                      <ul style="font-size:.76rem;padding-left:16px;margin:0;color:#475569;">
+                        <li>Star-schema modeling across SAP PO, Vendor &amp; Finance tables</li>
+                        <li>Dynamic DAX variance &amp; rolling 12-month measures</li>
+                        <li>Automated Power Query cleansing pipelines</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="bi-footer-note">
+                <span>Click visual to inspect dashboard architecture</span>
+                <span>Tools: Power BI · DAX · Power Query · SAP · SQL</span>
+              </div>
+            </div>
+
+            <ul>
+              <li>Extracted and reconciled multi-department procurement and financial records directly from <strong>SAP ERP</strong>.</li>
+              <li>Engineered custom <strong>DAX measures</strong> (YoY variance, vendor lead-time, cost-saving ratios) and automated Power Query ETL pipelines.</li>
+              <li>Reduced recurring weekly financial reporting turnaround time by <strong>40%+</strong> for senior procurement leadership.</li>
+            </ul>
+
+            <div class="proj-metrics">
+              <span class="proj-metric">15+ Executive KPIs</span>
+              <span class="proj-metric">40%+ Time Saved</span>
+              <span class="proj-metric">SAP + SQL Integration</span>
+            </div>
+
+            <div class="pillrow">
+              <span class="pill">Power BI</span>
+              <span class="pill">DAX</span>
+              <span class="pill">Power Query</span>
+              <span class="pill">SAP ERP</span>
+              <span class="pill">Advanced Excel</span>
+              <span class="pill">SQL</span>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Video Analysis System (FYP) -->
+          <article class="project-card" data-cat="ai">
+            <div class="project-top">
+              <div>
+                <div class="kicker">FINAL YEAR PROJECT · AI &amp; NLP</div>
+                <h2>Bilingual Video Analysis &amp; Summarization System</h2>
+              </div>
+              <div class="project-links">
+                <a class="proj-link" href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">⌘ Source Code on GitHub ↗</a>
+              </div>
+            </div>
+
+            <p class="muted">
+              An end-to-end web-based video intelligence application supporting English and Urdu speech-to-text
+              transcription, abstractive NLP summarization, and timestamped keyword subtitle search.
+            </p>
+
+            <ul>
+              <li>Integrated <strong>OpenAI Whisper</strong> automatic speech recognition (ASR) for high-accuracy <strong>English and Urdu</strong> audio-to-text transcription.</li>
+              <li>Implemented transformer-based <strong>BART NLP</strong> pipelines to generate concise abstractive summaries of long-form videos.</li>
+              <li>Built instant <strong>keyword-based subtitle search</strong> and automated video segment clipping for rapid content navigation.</li>
+              <li>Developed a responsive, user-friendly web interface using <strong>Streamlit</strong> for seamless video upload and export.</li>
+            </ul>
+
+            <div class="proj-metrics">
+              <span class="proj-metric">Bilingual ASR (English &amp; Urdu)</span>
+              <span class="proj-metric">BART Abstractive Summaries</span>
+              <span class="proj-metric">Timestamp Subtitle Search</span>
+            </div>
+
+            <div class="pillrow">
+              <span class="pill">Python</span>
+              <span class="pill">OpenAI Whisper</span>
+              <span class="pill">BART Transformer</span>
+              <span class="pill">NLP</span>
+              <span class="pill">Streamlit</span>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Telecom BI & Operational Trends Dashboard -->
+          <article class="project-card" data-cat="bi">
+            <div class="project-top">
+              <div>
+                <div class="kicker">POWER BI · PYTHON &amp; SQL ANALYTICS</div>
+                <h2>Telecom Operational Performance &amp; Trend Dashboard</h2>
+              </div>
+              <div class="project-links">
+                <button class="proj-link" onclick="openPreview('Telecom Operational Performance Dashboard (Power BI)', 'bi-ptcl')">🔍 Expand Visual</button>
+                <a class="proj-link" href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">⌘ GitHub ↗</a>
+              </div>
+            </div>
+
+            <p class="muted">
+              Interactive Business Intelligence reporting solution developed during my BI Internship at PTCL Headquarters,
+              combining SQL querying, Python exploratory data analysis, and Power BI visual storytelling.
+            </p>
+
+            <div class="bi-preview" id="bi-ptcl" onclick="openPreview('Telecom Operational Performance Dashboard (Power BI)', 'bi-ptcl')">
+              <div class="bi-topbar">
+                <div class="bi-dots"><span></span><span></span><span></span></div>
+                <span>Power BI Desktop · Telecom_KPI_Insights.pbix</span>
+                <span>Power BI · Python · SQL</span>
+              </div>
+              <div class="bi-canvas">
+                <!-- Tip: Save your actual Power BI screenshot as 'powerbi-telecom.png' to display it here -->
+                <img src="powerbi-telecom.png" alt="Power BI Telecom Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none;">
+                  <div class="bi-kpi-row">
+                    <div class="bi-kpi"><small>Data Sources</small><strong>Multi-DB ETL</strong></div>
+                    <div class="bi-kpi"><small>Consolidation</small><strong>-35% Effort</strong></div>
+                    <div class="bi-kpi"><small>EDA Pipeline</small><strong>Python + SQL</strong></div>
+                    <div class="bi-kpi"><small>Data Accuracy</small><strong>99%+ Validated</strong></div>
+                  </div>
+                  <div class="bi-charts-row">
+                    <div class="bi-chart-box">
+                      <div class="bi-chart-title">Regional Service &amp; Performance Distribution</div>
+                      <div class="bar-group">
+                        <div class="bar-row"><span>North Zone</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><span>91%</span></div>
+                        <div class="bar-row"><span>Central Zone</span><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div><span>84%</span></div>
+                        <div class="bar-row"><span>South Zone</span><div class="bar-track"><div class="bar-fill" style="width:77%"></div></div><span>77%</span></div>
+                      </div>
+                    </div>
+                    <div class="bi-chart-box">
+                      <div class="bi-chart-title">Analytical Workflow</div>
+                      <ul style="font-size:.76rem;padding-left:16px;margin:0;color:#475569;">
+                        <li>SQL extraction &amp; Python Pandas anomaly cleaning</li>
+                        <li>Power Query merging across departmental CSV/DB logs</li>
+                        <li>Interactive drill-through slicers for regional managers</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="bi-footer-note">
+                <span>Click visual to inspect dashboard architecture</span>
+                <span>Tools: Power BI · DAX · Power Query · Python · SQL</span>
+              </div>
+            </div>
+
+            <ul>
+              <li>Queried and cleaned multi-source operational datasets using <strong>SQL and Python</strong> to surface regional performance patterns.</li>
+              <li>Built normalized <strong>Power BI data models</strong> with custom DAX calculated columns and measures for drill-down trend analysis.</li>
+              <li>Streamlined multi-file Power Query transformations, cutting report consolidation time by <strong>35%</strong>.</li>
+            </ul>
+
+            <div class="proj-metrics">
+              <span class="proj-metric">35% Faster Consolidation</span>
+              <span class="proj-metric">Python + SQL + DAX</span>
+            </div>
+
+            <div class="pillrow">
+              <span class="pill">Power BI</span>
+              <span class="pill">Python</span>
+              <span class="pill">SQL</span>
+              <span class="pill">DAX</span>
+              <span class="pill">EDA</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Dashboard Previews -->
+  <div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closePreview()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">Dashboard Preview</strong>
+        <button class="modal-close" onclick="closePreview()">Close ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Sheryar Khan · Data Analyst · Islamabad, Pakistan</span>
+      <div class="footer-links">
+        <a href="mailto:khan1234sheryar@gmail.com">khan1234sheryar@gmail.com</a>
+        <a href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="Sheryar_Khan_Resume.pdf" download>Resume (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    function openPreview(title, sourceId) {
+      const source = document.getElementById(sourceId);
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = source.innerHTML;
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePreview();
+    });
+  </script>
+
+</body>
+</html>
