@@ -8,33 +8,79 @@
 
   <meta name="description" content="Sheryar Khan - Data Analyst, Power BI Developer, Python, SQL, Analytics and Data Quality Professional">
 
-  <meta name="theme-color" content="#f4f7fc">
+  <meta name="theme-color" content="#10243f">
 
   <title>Sheryar Khan | Data Analyst Portfolio</title>
 
   <link rel="stylesheet" href="styles.css">
 
   <style>
+
     /* ==============================
        ANIMATED BACKGROUND
     ============================== */
 
     body {
       background:
-        radial-gradient(circle at 10% 15%, rgba(46, 112, 190, .12), transparent 30%),
-        radial-gradient(circle at 90% 45%, rgba(73, 145, 210, .12), transparent 32%),
-        linear-gradient(135deg, #f4f7fc, #eaf1fa, #f8faff);
+        radial-gradient(circle at 10% 15%, rgba(46,112,190,.12), transparent 30%),
+        radial-gradient(circle at 90% 45%, rgba(73,145,210,.12), transparent 32%),
+        linear-gradient(135deg,#f4f7fc,#eaf1fa,#f8faff);
 
       background-attachment: fixed;
     }
+
 
     /* ==============================
        HERO SECTION
     ============================== */
 
+    .hero {
+      position: relative;
+      overflow: hidden;
+
+      background: linear-gradient(
+        125deg,
+        #10243f,
+        #183e68,
+        #245b8b
+      );
+
+      color: white;
+      padding: 75px 0;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      background: rgba(99,176,255,.13);
+      top: -140px;
+      right: 8%;
+    }
+
+    .hero::after {
+      width: 230px;
+      height: 230px;
+      background: rgba(255,255,255,.08);
+      bottom: -120px;
+      left: 15%;
+    }
+
     .hero-layout {
+      position: relative;
+      z-index: 1;
+
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 280px;
+      grid-template-columns: 1.5fr 1fr;
+
       gap: 45px;
       align-items: center;
     }
@@ -43,7 +89,21 @@
       min-width: 0;
     }
 
+    .hero h1 {
+      color: white;
+      font-size: clamp(2.5rem,5vw,4rem);
+      margin: 12px 0;
+    }
+
+    .eyebrow {
+      color: #a9d5ff;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
     .hero .role {
+      color: #ffffff;
       font-size: 1.15rem;
       line-height: 1.6;
       margin-bottom: 18px;
@@ -51,9 +111,10 @@
 
     .hero .intro {
       max-width: 700px;
-      line-height: 1.8;
-      margin-top: 15px;
+      color: #d9e7f6;
+      line-height: 1.9;
     }
+
 
     /* ==============================
        PROFILE CARD
@@ -61,35 +122,33 @@
 
     .profile-card {
       text-align: center;
-      padding: 25px 20px;
+      padding: 25px;
+
       border-radius: 22px;
 
-      background: linear-gradient(
-        145deg,
-        rgba(20, 48, 85, .96),
-        rgba(35, 83, 135, .94)
-      );
+      background: rgba(255,255,255,.12);
 
-      border: 1px solid rgba(255,255,255,.3);
-
-      box-shadow: 0 18px 45px rgba(24, 61, 105, .18);
+      border: 1px solid rgba(255,255,255,.25);
 
       backdrop-filter: blur(12px);
 
       transition:
         transform .35s ease,
+        background .35s ease,
         box-shadow .35s ease;
     }
 
     .profile-card:hover {
       transform: translateY(-10px) scale(1.02);
 
-      box-shadow: 0 25px 55px rgba(24, 61, 105, .28);
+      background: rgba(255,255,255,.19);
+
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
     }
 
     .profile-photo {
-      width: 230px;
-      height: 260px;
+      width: 190px;
+      height: 210px;
 
       max-width: 100%;
 
@@ -97,90 +156,148 @@
       object-position: center 20%;
 
       border-radius: 18px;
-      border: 4px solid rgba(255,255,255,.9);
 
-      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+      border: 4px solid white;
 
-      transition: transform .4s ease;
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+
+      transition: transform .35s ease;
     }
 
     .profile-card:hover .profile-photo {
-      transform: scale(1.03);
+      transform: scale(1.04);
     }
 
     .profile-card h3 {
-      color: #ffffff;
-      margin: 15px 0 8px;
+      color: white;
+      margin: 15px 0 5px;
     }
 
     .profile-card p {
-      color: #dceaff;
+      color: #d9e7f6;
       margin: 0;
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.7;
     }
 
-    /* ==============================
-       HOME HIGHLIGHTS
-    ============================== */
-
-    .home-highlights {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 25px;
-    }
-
-    .home-highlights .info {
-      padding: 20px;
-      transition: transform .3s ease, box-shadow .3s ease;
-    }
-
-    .home-highlights .info:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 30px rgba(35, 83, 135, .12);
-    }
 
     /* ==============================
-       GENERAL HOVER EFFECTS
+       PROFESSIONAL OVERVIEW
     ============================== */
 
     .card {
       transition:
         transform .3s ease,
-        box-shadow .3s ease;
+        box-shadow .3s ease,
+        border-color .3s ease;
     }
 
     .card:hover {
       transform: translateY(-7px);
-      box-shadow: 0 15px 35px rgba(35, 83, 135, .13);
+
+      box-shadow: 0 15px 35px rgba(35,83,135,.13);
+    }
+
+
+    /* ==============================
+       CAREER HIGHLIGHTS
+    ============================== */
+
+    .home-highlights {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .home-highlights .info {
+      padding: 22px;
     }
 
     .info {
       transition:
         transform .3s ease,
-        box-shadow .3s ease;
+        box-shadow .3s ease,
+        border-color .3s ease;
     }
+
+    .info:hover {
+      transform: translateY(-7px);
+
+      box-shadow: 0 12px 28px rgba(35,83,135,.12);
+    }
+
+
+    /* ==============================
+       BUTTON HOVER
+    ============================== */
+
+    .actions .btn {
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+    }
+
+    .actions .btn:hover {
+      transform: translateY(-4px);
+
+      box-shadow: 0 10px 24px rgba(0,0,0,.2);
+    }
+
+
+    /* ==============================
+       NAVIGATION HOVER
+    ============================== */
+
+    nav a {
+      transition:
+        color .25s ease,
+        transform .25s ease;
+    }
+
+    nav a:hover {
+      transform: translateY(-3px);
+    }
+
+
+    /* ==============================
+       FEATURED PROJECT PILLS
+    ============================== */
+
+    .pill {
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-4px);
+
+      box-shadow: 0 7px 18px rgba(35,83,135,.14);
+    }
+
 
     /* ==============================
        RESPONSIVE DESIGN
     ============================== */
 
-    @media (max-width: 900px) {
+    @media(max-width:900px) {
 
       .hero-layout {
-        grid-template-columns: minmax(0, 1fr) 230px;
+        grid-template-columns: 1.2fr 1fr;
         gap: 25px;
-      }
-
-      .profile-photo {
-        width: 190px;
-        height: 220px;
       }
 
     }
 
-    @media (max-width: 700px) {
+
+    @media(max-width:700px) {
+
+      .hero {
+        padding: 50px 0;
+      }
 
       .hero-layout {
         grid-template-columns: 1fr;
@@ -204,30 +321,30 @@
         margin: 0 auto;
       }
 
-      .profile-photo {
-        width: 190px;
-        height: 210px;
-      }
-
       .home-highlights {
         grid-template-columns: 1fr;
       }
 
     }
 
-    @media (prefers-reduced-motion: reduce) {
 
-      .profile-card,
-      .profile-photo,
-      .card,
-      .info {
-        transition: none;
+    /* ==============================
+       REDUCED MOTION
+    ============================== */
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
       }
 
       .profile-card:hover,
       .profile-card:hover .profile-photo,
       .card:hover,
-      .info:hover {
+      .info:hover,
+      .actions .btn:hover {
         transform: none;
       }
 
@@ -237,7 +354,9 @@
 
 </head>
 
+
 <body>
+
 
   <!-- ==============================
        NAVIGATION
@@ -254,11 +373,17 @@
       <nav>
 
         <a class="active" href="index.html">Home</a>
+
         <a href="about.html">About</a>
+
         <a href="skills.html">Skills</a>
+
         <a href="projects.html">Projects</a>
+
         <a href="courses.html">Courses</a>
+
         <a href="experience.html">Experience</a>
+
         <a href="contact.html">Contact</a>
 
         <a class="linkedin"
@@ -279,6 +404,7 @@
 
   <main>
 
+
     <!-- ==============================
          HERO / PROFILE SECTION
     ============================== -->
@@ -286,6 +412,7 @@
     <section class="hero">
 
       <div class="wrap hero-layout">
+
 
         <!-- LEFT CONTENT -->
 
@@ -314,6 +441,7 @@
 
           </p>
 
+
           <div class="actions">
 
             <a class="btn light" href="projects.html">
@@ -339,7 +467,7 @@
 
           <img
             src="profile-photo.png"
-            alt="Sheryar Khan - Data Analyst"
+            alt="Sheryar Khan"
             class="profile-photo">
 
           <h3>Sheryar Khan</h3>
@@ -352,9 +480,11 @@
 
         </div>
 
+
       </div>
 
     </section>
+
 
 
     <!-- ==============================
@@ -380,7 +510,9 @@
 
         </p>
 
+
         <div class="grid">
+
 
           <article class="card">
 
@@ -395,6 +527,7 @@
             </p>
 
           </article>
+
 
 
           <article class="card">
@@ -412,6 +545,7 @@
           </article>
 
 
+
           <article class="card">
 
             <div class="ico">SQL</div>
@@ -426,11 +560,13 @@
 
           </article>
 
+
         </div>
 
       </div>
 
     </section>
+
 
 
     <!-- ==============================
@@ -455,7 +591,9 @@
 
         </p>
 
+
         <div class="home-highlights">
+
 
           <div class="info">
 
@@ -483,7 +621,9 @@
 
           </div>
 
+
         </div>
+
 
         <div class="actions">
 
@@ -496,6 +636,7 @@
       </div>
 
     </section>
+
 
 
     <!-- ==============================
@@ -521,15 +662,21 @@
 
         </p>
 
+
         <div class="pillrow">
 
           <span class="pill">Python</span>
+
           <span class="pill">OpenAI Whisper</span>
+
           <span class="pill">BART</span>
+
           <span class="pill">NLP</span>
+
           <span class="pill">Streamlit</span>
 
         </div>
+
 
         <div class="actions">
 
@@ -544,6 +691,7 @@
     </section>
 
 
+
     <!-- ==============================
          EDUCATION AND LANGUAGES
     ============================== -->
@@ -551,6 +699,7 @@
     <section class="section alt">
 
       <div class="wrap two">
+
 
         <!-- EDUCATION -->
 
@@ -586,6 +735,7 @@
         </div>
 
 
+
         <!-- LANGUAGES -->
 
         <div>
@@ -595,6 +745,7 @@
           </div>
 
           <h2>Communication</h2>
+
 
           <div class="infos">
 
@@ -619,9 +770,11 @@
 
         </div>
 
+
       </div>
 
     </section>
+
 
 
     <!-- ==============================
@@ -646,11 +799,13 @@
 
         </p>
 
+
         <div class="actions">
 
           <a class="btn blue" href="contact.html">
             Get in Touch
           </a>
+
 
           <a class="btn outline"
              href="https://www.linkedin.com/in/sheryar-khan-865386267/"
@@ -667,7 +822,9 @@
 
     </section>
 
+
   </main>
+
 
 
   <!-- ==============================
@@ -687,6 +844,7 @@
     </div>
 
   </footer>
+
 
 </body>
 
