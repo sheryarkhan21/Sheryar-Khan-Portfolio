@@ -1,86 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="Sheryar Khan - Data Analyst, Power BI Developer, Python, SQL, Analytics and Data Quality Professional">
-
-  <meta name="theme-color" content="#10243f">
-
+  <meta name="theme-color" content="#0d1e36">
   <title>Sheryar Khan | Data Analyst Portfolio</title>
-
   <link rel="stylesheet" href="styles.css">
 
   <style>
-
-    /* ==============================
-       ANIMATED BACKGROUND
-    ============================== */
-
-    body {
-      background:
-        radial-gradient(circle at 10% 15%, rgba(46,112,190,.12), transparent 30%),
-        radial-gradient(circle at 90% 45%, rgba(73,145,210,.12), transparent 32%),
-        linear-gradient(135deg,#f4f7fc,#eaf1fa,#f8faff);
-
-      background-attachment: fixed;
-    }
-
-
-    /* ==============================
-       HERO SECTION
-    ============================== */
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-
-      background: linear-gradient(
-        125deg,
-        #10243f,
-        #183e68,
-        #245b8b
-      );
-
-      color: white;
-      padding: 75px 0;
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(2px);
-    }
-
-    .hero::before {
-      width: 320px;
-      height: 320px;
-      background: rgba(99,176,255,.13);
-      top: -140px;
-      right: 8%;
-    }
-
-    .hero::after {
-      width: 230px;
-      height: 230px;
-      background: rgba(255,255,255,.08);
-      bottom: -120px;
-      left: 15%;
-    }
-
     .hero-layout {
       position: relative;
       z-index: 1;
-
       display: grid;
       grid-template-columns: 1.5fr 1fr;
-
       gap: 45px;
       align-items: center;
     }
@@ -89,79 +23,32 @@
       min-width: 0;
     }
 
-    .hero h1 {
-      color: white;
-      font-size: clamp(2.5rem,5vw,4rem);
-      margin: 12px 0;
-    }
-
-    .eyebrow {
-      color: #a9d5ff;
-      font-weight: 700;
-      letter-spacing: 2px;
-      font-size: 12px;
-    }
-
-    .hero .role {
-      color: #ffffff;
-      font-size: 1.15rem;
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-
-    .hero .intro {
-      max-width: 700px;
-      color: #d9e7f6;
-      line-height: 1.9;
-    }
-
-
-    /* ==============================
-       PROFILE CARD
-    ============================== */
-
     .profile-card {
       text-align: center;
-      padding: 25px;
-
+      padding: 26px;
       border-radius: 22px;
-
-      background: rgba(255,255,255,.12);
-
-      border: 1px solid rgba(255,255,255,.25);
-
-      backdrop-filter: blur(12px);
-
-      transition:
-        transform .35s ease,
-        background .35s ease,
-        box-shadow .35s ease;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
     }
 
     .profile-card:hover {
       transform: translateY(-10px) scale(1.02);
-
-      background: rgba(255,255,255,.19);
-
-      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+      background: rgba(255, 255, 255, 0.17);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
     }
 
     .profile-photo {
       width: 190px;
       height: 210px;
-
       max-width: 100%;
-
       object-fit: cover;
       object-position: center 20%;
-
       border-radius: 18px;
-
-      border: 4px solid white;
-
-      box-shadow: 0 12px 35px rgba(0,0,0,.25);
-
-      transition: transform .35s ease;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+      transition: transform 0.35s ease;
     }
 
     .profile-card:hover .profile-photo {
@@ -170,682 +57,341 @@
 
     .profile-card h3 {
       color: white;
-      margin: 15px 0 5px;
+      margin: 15px 0 6px;
     }
 
     .profile-card p {
       color: #d9e7f6;
       margin: 0;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
-
-    /* ==============================
-       PROFESSIONAL OVERVIEW
-    ============================== */
-
-    .card {
-      transition:
-        transform .3s ease,
-        box-shadow .3s ease,
-        border-color .3s ease;
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
-
-    .card:hover {
-      transform: translateY(-7px);
-
-      box-shadow: 0 15px 35px rgba(35,83,135,.13);
-    }
-
-
-    /* ==============================
-       CAREER HIGHLIGHTS
-    ============================== */
 
     .home-highlights {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
       margin-top: 25px;
     }
 
-    .home-highlights .info {
-      padding: 22px;
-    }
-
-    .info {
-      transition:
-        transform .3s ease,
-        box-shadow .3s ease,
-        border-color .3s ease;
-    }
-
-    .info:hover {
-      transform: translateY(-7px);
-
-      box-shadow: 0 12px 28px rgba(35,83,135,.12);
-    }
-
-
-    /* ==============================
-       BUTTON HOVER
-    ============================== */
-
-    .actions .btn {
-      transition:
-        transform .25s ease,
-        box-shadow .25s ease,
-        background .25s ease;
-    }
-
-    .actions .btn:hover {
-      transform: translateY(-4px);
-
-      box-shadow: 0 10px 24px rgba(0,0,0,.2);
-    }
-
-
-    /* ==============================
-       NAVIGATION HOVER
-    ============================== */
-
-    nav a {
-      transition:
-        color .25s ease,
-        transform .25s ease;
-    }
-
-    nav a:hover {
-      transform: translateY(-3px);
-    }
-
-
-    /* ==============================
-       FEATURED PROJECT PILLS
-    ============================== */
-
-    .pill {
-      transition:
-        transform .25s ease,
-        box-shadow .25s ease;
-    }
-
-    .pill:hover {
-      transform: translateY(-4px);
-
-      box-shadow: 0 7px 18px rgba(35,83,135,.14);
-    }
-
-
-    /* ==============================
-       RESPONSIVE DESIGN
-    ============================== */
-
-    @media(max-width:900px) {
-
+    @media (max-width: 900px) {
       .hero-layout {
         grid-template-columns: 1.2fr 1fr;
         gap: 25px;
       }
-
     }
 
-
-    @media(max-width:700px) {
-
-      .hero {
-        padding: 50px 0;
-      }
-
+    @media (max-width: 700px) {
       .hero-layout {
         grid-template-columns: 1fr;
         text-align: center;
         gap: 30px;
       }
-
       .hero .intro {
         margin-left: auto;
         margin-right: auto;
       }
-
-      .hero .actions {
+      .hero .actions,
+      .social-strip {
         justify-content: center;
-        flex-wrap: wrap;
       }
-
       .profile-card {
         max-width: 320px;
         width: 100%;
         margin: 0 auto;
       }
-
       .home-highlights {
         grid-template-columns: 1fr;
       }
-
     }
-
-
-    /* ==============================
-       REDUCED MOTION
-    ============================== */
-
-    @media(prefers-reduced-motion:reduce) {
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-      }
-
-      .profile-card:hover,
-      .profile-card:hover .profile-photo,
-      .card:hover,
-      .info:hover,
-      .actions .btn:hover {
-        transform: none;
-      }
-
-    }
-
   </style>
-
 </head>
 
-
 <body>
-
 
   <!-- ==============================
        NAVIGATION
   ============================== -->
-
   <header>
-
     <div class="wrap nav">
-
-      <a class="logo" href="index.html">
-        SHERYAR<b>.</b>
-      </a>
+      <a class="logo" href="index.html">SHERYAR<b>.</b></a>
 
       <nav>
-
         <a class="active" href="index.html">Home</a>
-
         <a href="about.html">About</a>
-
         <a href="skills.html">Skills</a>
-
         <a href="projects.html">Projects</a>
-
         <a href="courses.html">Courses</a>
-
         <a href="experience.html">Experience</a>
-
         <a href="contact.html">Contact</a>
-
-        <a class="linkedin"
-           href="https://www.linkedin.com/in/sheryar-khan-865386267/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          LinkedIn ↗
-
-        </a>
-
+        <a class="nav-ext" href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="nav-ext" href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
-
     </div>
-
   </header>
 
-
   <main>
-
 
     <!-- ==============================
          HERO / PROFILE SECTION
     ============================== -->
-
     <section class="hero">
-
       <div class="wrap hero-layout">
 
-
         <!-- LEFT CONTENT -->
-
         <div class="hero-content">
-
-          <div class="eyebrow">
-            DATA ANALYST | ISLAMABAD, PAKISTAN
-          </div>
-
+          <div class="eyebrow">DATA ANALYST | ISLAMABAD, PAKISTAN</div>
           <h1>Sheryar Khan</h1>
-
-          <p class="role">
-            Data Analyst | Business Intelligence | Data Quality
-          </p>
-
+          <p class="role">Data Analyst | Business Intelligence | Data Quality</p>
           <p class="intro">
-
-            Data Analyst with hands-on experience in data
-            analysis, business intelligence, financial
-            reporting, and data quality management.
-
-            Skilled in Power BI, SQL, Python, Advanced Excel,
-            DAX, and Power Query. Passionate about transforming
-            complex datasets into meaningful insights that
-            support business decisions and improve performance.
-
+            Data Analyst with hands-on experience in business intelligence, financial &amp; procurement reporting,
+            SAP data extraction, and enterprise data quality management. Skilled in Power BI, DAX, Power Query,
+            SQL, Python, and Advanced Excel to turn complex datasets into measurable business decisions.
           </p>
-
 
           <div class="actions">
-
-            <a class="btn light" href="projects.html">
-              View My Projects
-            </a>
-
-            <a class="btn ghost" href="about.html">
-              About Me
-            </a>
-
-            <a class="btn ghost" href="contact.html">
-              Contact Me
-            </a>
-
+            <a class="btn light" href="projects.html">View My Projects</a>
+            <a class="btn accent-btn" href="Sheryar_Khan_Resume.pdf" download="Sheryar_Khan_Resume.pdf">Download CV ↓</a>
+            <a class="btn ghost" href="contact.html">Contact Me</a>
           </div>
 
+          <div class="social-strip">
+            <a class="social-chip" href="mailto:khan1234sheryar@gmail.com">✉ khan1234sheryar@gmail.com</a>
+            <a class="social-chip" href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">⌘ github.com/sheryarkhan21</a>
+            <a class="social-chip" href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener noreferrer">in LinkedIn Profile</a>
+          </div>
         </div>
-
 
         <!-- RIGHT PROFILE CARD -->
-
         <div class="profile-card">
-
-          <img
-            src="profile-photo.png"
-            alt="Sheryar Khan"
-            class="profile-photo">
-
+          <img src="profile-photo.png" alt="Sheryar Khan" class="profile-photo">
           <h3>Sheryar Khan</h3>
-
           <p>
-            Data Analyst | Analytics & Reporting |
-            Python | SQL | Power BI Developer |
-            Data Quality & BI | Ex-MTO Al Ghurair
+            Data Analyst | Analytics &amp; Reporting | Python | SQL | Power BI Developer |
+            Data Quality &amp; BI | Ex-MTO AL Ghurair
           </p>
-
+          <div class="status-badge">● Data Quality Analyst @ Motive</div>
         </div>
 
-
       </div>
-
     </section>
 
-
+    <!-- ==============================
+         QUANTIFIABLE IMPACT METRICS
+    ============================== -->
+    <div class="wrap">
+      <div class="metrics-bar">
+        <div class="metric-box">
+          <span class="metric-num">5+</span>
+          <span class="metric-label">Analytics &amp; BI Roles</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-num">99.5%+</span>
+          <span class="metric-label">Data Validation Accuracy</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-num">40%+</span>
+          <span class="metric-label">Reporting Time Saved via Automation</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-num">Grade A</span>
+          <span class="metric-label">BS Data Science (PAF-IAST)</span>
+        </div>
+      </div>
+    </div>
 
     <!-- ==============================
          PROFESSIONAL OVERVIEW
     ============================== -->
-
     <section class="section">
-
       <div class="wrap">
-
-        <div class="kicker">
-          PROFESSIONAL PROFILE
-        </div>
-
+        <div class="kicker">PROFESSIONAL PROFILE</div>
         <h2>Turning Data Into Meaningful Insights</h2>
-
         <p class="lead">
-
-          I work across data analytics, business intelligence,
-          financial reporting, and data quality. My focus is
-          on delivering accurate analysis, interactive
-          dashboards, and actionable business insights.
-
+          I work across data analytics, business intelligence, financial reporting, and data quality.
+          My focus is on delivering accurate analysis, interactive dashboards, and actionable business insights.
         </p>
 
-
         <div class="grid">
-
-
           <article class="card">
-
             <div class="ico">BI</div>
-
             <h3>Business Intelligence</h3>
-
             <p>
-              Developing interactive Power BI dashboards,
-              using DAX and Power Query, monitoring KPIs,
-              and creating meaningful reports.
+              Developing interactive Power BI dashboards using custom DAX measures, Power Query ETL,
+              and star-schema data modeling for executive KPI monitoring.
             </p>
-
+            <span class="kpi-badge">15+ Interactive KPIs Tracked</span>
           </article>
 
-
-
           <article class="card">
-
             <div class="ico">DQ</div>
-
-            <h3>Data Quality & Analysis</h3>
-
+            <h3>Data Quality &amp; Analysis</h3>
             <p>
-              Performing data validation, data cleaning,
-              spreadsheet management, quality checks,
-              and performance reporting.
+              Performing multi-stage data validation, anomaly detection, spreadsheet governance,
+              and daily operational quality audits across online and offline pipelines.
             </p>
-
+            <span class="kpi-badge">99.5%+ Dataset Accuracy</span>
           </article>
-
-
 
           <article class="card">
-
             <div class="ico">SQL</div>
-
-            <h3>Data & Reporting</h3>
-
+            <h3>Data &amp; Reporting</h3>
             <p>
-              Working with SQL, Python, Advanced Excel,
-              SAP data, and analytical techniques to
-              generate useful business insights.
+              Extracting and reconciling financial and procurement datasets from SAP, SQL databases,
+              Python scripts, and Advanced Excel workbooks to streamline decisions.
             </p>
-
+            <span class="kpi-badge">40% Faster Automated Reports</span>
           </article>
-
-
         </div>
-
       </div>
-
     </section>
-
-
 
     <!-- ==============================
          CAREER OVERVIEW
     ============================== -->
-
     <section class="section alt">
-
       <div class="wrap">
-
-        <div class="kicker">
-          CAREER SNAPSHOT
-        </div>
-
+        <div class="kicker">CAREER SNAPSHOT</div>
         <h2>Professional Experience</h2>
-
         <p class="lead">
-
-          Experience in data quality, procurement analytics,
-          business intelligence, data research, and technical
-          support.
-
+          Proven track record across enterprise data quality, procurement &amp; financial analytics,
+          business intelligence, data research, and IT operations.
         </p>
 
-
         <div class="home-highlights">
-
-
           <div class="info">
-
             <strong>Current Position</strong>
-
-            <span>Data Quality Analyst at Motive</span>
-
+            <span>Data Quality Analyst at Motive (Islamabad)</span>
           </div>
 
-
           <div class="info">
-
             <strong>Previous Position</strong>
-
-            <span>MTO – Data Analyst at AL Ghurair</span>
-
+            <span>MTO – Data Analyst (Procurement) at AL Ghurair</span>
           </div>
-
 
           <div class="info">
-
             <strong>Education</strong>
-
             <span>BS Data Science · PAF-IAST · Grade A</span>
-
           </div>
-
-
         </div>
-
 
         <div class="actions">
-
-          <a class="btn blue" href="experience.html">
-            Explore My Experience
-          </a>
-
+          <a class="btn blue" href="experience.html">Explore My Experience</a>
+          <a class="btn outline" href="Sheryar_Khan_Resume.pdf" download="Sheryar_Khan_Resume.pdf">Download Full Resume ↓</a>
         </div>
-
       </div>
-
     </section>
-
-
 
     <!-- ==============================
          FEATURED PROJECT
     ============================== -->
-
     <section class="section">
-
       <div class="wrap">
-
-        <div class="kicker">
-          FEATURED PROJECT
-        </div>
-
+        <div class="kicker">FEATURED PROJECT</div>
         <h2>Video Analysis System</h2>
-
         <p class="lead">
-
-          A Python-based video analysis solution supporting
-          English and Urdu speech-to-text conversion,
-          automated summarization, and keyword-based
-          subtitle searching.
-
+          An AI-powered Python &amp; Streamlit platform supporting bilingual (English &amp; Urdu)
+          speech-to-text transcription, automated BART abstractive summarization, and instant keyword subtitle search.
         </p>
 
-
         <div class="pillrow">
-
           <span class="pill">Python</span>
-
           <span class="pill">OpenAI Whisper</span>
-
-          <span class="pill">BART</span>
-
-          <span class="pill">NLP</span>
-
+          <span class="pill">BART NLP</span>
           <span class="pill">Streamlit</span>
-
+          <span class="pill">Bilingual ASR</span>
         </div>
-
 
         <div class="actions">
-
-          <a class="btn blue" href="projects.html">
-            View Project Details
-          </a>
-
+          <a class="btn blue" href="projects.html">View Projects &amp; Power BI Dashboards</a>
         </div>
-
       </div>
-
     </section>
-
-
 
     <!-- ==============================
          EDUCATION AND LANGUAGES
     ============================== -->
-
     <section class="section alt">
-
       <div class="wrap two">
-
-
-        <!-- EDUCATION -->
-
         <div>
-
-          <div class="kicker">
-            EDUCATION
-          </div>
-
+          <div class="kicker">EDUCATION</div>
           <h2>Academic Background</h2>
-
           <div class="info">
-
-            <strong>
-              Bachelor's Degree in Data Science
-            </strong>
-
-            <span>
-              Pak-Austria Fachhochschule: Institute of
-              Applied Sciences and Technology
-            </span>
-
-            <span>
-              September 2021 – May 2025
-            </span>
-
-            <span>
-              Grade: A
-            </span>
-
+            <strong>Bachelor's Degree in Data Science</strong>
+            <span>Pak-Austria Fachhochschule: Institute of Applied Sciences and Technology (PAF-IAST)</span>
+            <span>September 2021 – May 2025</span>
+            <span>Grade: A</span>
           </div>
-
         </div>
-
-
-
-        <!-- LANGUAGES -->
 
         <div>
-
-          <div class="kicker">
-            LANGUAGES
-          </div>
-
+          <div class="kicker">LANGUAGES</div>
           <h2>Communication</h2>
-
-
           <div class="infos">
-
             <div class="info">
-
               <strong>English</strong>
-
               <span>Professional Working Proficiency</span>
-
             </div>
-
-
             <div class="info">
-
               <strong>Urdu</strong>
-
               <span>Native or Bilingual Proficiency</span>
-
             </div>
-
           </div>
-
         </div>
-
-
       </div>
-
     </section>
-
-
 
     <!-- ==============================
          CONTACT CTA
     ============================== -->
-
     <section class="section">
-
       <div class="wrap">
-
-        <div class="kicker">
-          LET'S CONNECT
-        </div>
-
+        <div class="kicker">LET'S CONNECT</div>
         <h2>Interested in Working Together?</h2>
-
         <p class="lead">
-
-          Feel free to explore my work, professional
-          background, and technical skills or connect
-          with me for professional opportunities.
-
+          Feel free to explore my Power BI dashboards, technical skills, and career history,
+          or reach out directly for Data Analyst and BI opportunities.
         </p>
 
-
         <div class="actions">
-
-          <a class="btn blue" href="contact.html">
-            Get in Touch
-          </a>
-
-
-          <a class="btn outline"
-             href="https://www.linkedin.com/in/sheryar-khan-865386267/"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Visit LinkedIn ↗
-
-          </a>
-
+          <a class="btn blue" href="contact.html">Get in Touch</a>
+          <a class="btn outline" href="Sheryar_Khan_Resume.pdf" download="Sheryar_Khan_Resume.pdf">Download CV ↓</a>
+          <a class="btn outline" href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn outline" href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
-
       </div>
-
     </section>
 
-
   </main>
-
-
 
   <!-- ==============================
        FOOTER
   ============================== -->
-
   <footer>
-
     <div class="wrap">
-
-      <span>© 2026 Sheryar Khan</span>
-
-      <span>
-        Data Analyst · Islamabad, Pakistan
-      </span>
-
+      <span>© 2026 Sheryar Khan · Data Analyst · Islamabad, Pakistan</span>
+      <div class="footer-links">
+        <a href="mailto:khan1234sheryar@gmail.com">khan1234sheryar@gmail.com</a>
+        <a href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="Sheryar_Khan_Resume.pdf" download>Resume (PDF)</a>
+      </div>
     </div>
-
   </footer>
 
-
 </body>
-
 </html>
