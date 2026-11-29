@@ -8,66 +8,41 @@
 
   <meta name="description" content="Sheryar Khan - Data Analyst, Power BI Developer, Python, SQL, Analytics and Data Quality Professional">
 
+  <meta name="theme-color" content="#f4f7fc">
+
   <title>Sheryar Khan | Data Analyst Portfolio</title>
 
   <link rel="stylesheet" href="styles.css">
 
   <style>
-        /* Animated background */
+    /* ==============================
+       ANIMATED BACKGROUND
+    ============================== */
+
     body {
       background:
         radial-gradient(circle at 10% 15%, rgba(46, 112, 190, .12), transparent 30%),
         radial-gradient(circle at 90% 45%, rgba(73, 145, 210, .12), transparent 32%),
         linear-gradient(135deg, #f4f7fc, #eaf1fa, #f8faff);
+
       background-attachment: fixed;
     }
-    
+
+    /* ==============================
+       HERO SECTION
+    ============================== */
+
     .hero-layout {
       display: grid;
-      grid-template-columns: 1fr 250px;
-      gap: 40px;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 45px;
       align-items: center;
     }
 
-    .profile-card {
-      text-align: center;
-      padding: 25px;
-      border-radius: 22px;
-      background: rgba(255,255,255,.12);
-      border: 1px solid rgba(255,255,255,.25);
-      backdrop-filter: blur(12px);
-      transition: transform .35s ease, background .35s ease;
-    }
-    
-     .profile-card:hover {
-      transform: translateY(-10px) scale(1.02);
-      background: rgba(255,255,255,.19);
-    }
-    
-    .profile-photo {
-      width: 230px;
-      height: 260px;
-      object-fit: cover;
-      object-position: center 20%;
-      border-radius: 18px;
-      border: 4px solid white;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    .hero-content {
+      min-width: 0;
     }
 
-      .profile-card h3 {
-      color: white;
-      margin: 15px 0 5px;
-    }
-
-     .profile-card p {
-      margin: 0;
-      font-size: 14px;
-    }
-
-    .about-content {
-      padding: 65px 0;
-    }
-    
     .hero .role {
       font-size: 1.15rem;
       line-height: 1.6;
@@ -77,45 +52,199 @@
     .hero .intro {
       max-width: 700px;
       line-height: 1.8;
+      margin-top: 15px;
     }
+
+    /* ==============================
+       PROFILE CARD
+    ============================== */
+
+    .profile-card {
+      text-align: center;
+      padding: 25px 20px;
+      border-radius: 22px;
+
+      background: linear-gradient(
+        145deg,
+        rgba(20, 48, 85, .96),
+        rgba(35, 83, 135, .94)
+      );
+
+      border: 1px solid rgba(255,255,255,.3);
+
+      box-shadow: 0 18px 45px rgba(24, 61, 105, .18);
+
+      backdrop-filter: blur(12px);
+
+      transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-10px) scale(1.02);
+
+      box-shadow: 0 25px 55px rgba(24, 61, 105, .28);
+    }
+
+    .profile-photo {
+      width: 230px;
+      height: 260px;
+
+      max-width: 100%;
+
+      object-fit: cover;
+      object-position: center 20%;
+
+      border-radius: 18px;
+      border: 4px solid rgba(255,255,255,.9);
+
+      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+
+      transition: transform .4s ease;
+    }
+
+    .profile-card:hover .profile-photo {
+      transform: scale(1.03);
+    }
+
+    .profile-card h3 {
+      color: #ffffff;
+      margin: 15px 0 8px;
+    }
+
+    .profile-card p {
+      color: #dceaff;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* ==============================
+       HOME HIGHLIGHTS
+    ============================== */
 
     .home-highlights {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       margin-top: 25px;
     }
 
     .home-highlights .info {
       padding: 20px;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .home-highlights .info:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(35, 83, 135, .12);
+    }
+
+    /* ==============================
+       GENERAL HOVER EFFECTS
+    ============================== */
+
+    .card {
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(35, 83, 135, .13);
+    }
+
+    .info {
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    /* ==============================
+       RESPONSIVE DESIGN
+    ============================== */
+
+    @media (max-width: 900px) {
+
+      .hero-layout {
+        grid-template-columns: minmax(0, 1fr) 230px;
+        gap: 25px;
+      }
+
+      .profile-photo {
+        width: 190px;
+        height: 220px;
+      }
+
     }
 
     @media (max-width: 700px) {
+
       .hero-layout {
         grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
       }
 
-    .profile-photo {
-      width: 190px;
-      height: 210px;
-      object-fit: cover;
-      object-position: center 20%;
-      border-radius: 18px;
-      border: 4px solid white;
-      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+      .hero .intro {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero .actions {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .profile-card {
+        max-width: 320px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .profile-photo {
+        width: 190px;
+        height: 210px;
       }
 
       .home-highlights {
         grid-template-columns: 1fr;
       }
+
     }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .profile-card,
+      .profile-photo,
+      .card,
+      .info {
+        transition: none;
+      }
+
+      .profile-card:hover,
+      .profile-card:hover .profile-photo,
+      .card:hover,
+      .info:hover {
+        transform: none;
+      }
+
+    }
+
   </style>
+
 </head>
 
 <body>
 
-  <!-- Navigation -->
+  <!-- ==============================
+       NAVIGATION
+  ============================== -->
+
   <header>
+
     <div class="wrap nav">
 
       <a class="logo" href="index.html">
@@ -123,6 +252,7 @@
       </a>
 
       <nav>
+
         <a class="active" href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="skills.html">Skills</a>
@@ -134,32 +264,45 @@
         <a class="linkedin"
            href="https://www.linkedin.com/in/sheryar-khan-865386267/"
            target="_blank"
-           rel="noopener">
+           rel="noopener noreferrer">
+
           LinkedIn ↗
+
         </a>
+
       </nav>
 
     </div>
+
   </header>
 
 
   <main>
 
-    <!-- Hero / Profile Section -->
+    <!-- ==============================
+         HERO / PROFILE SECTION
+    ============================== -->
+
     <section class="hero">
 
       <div class="wrap hero-layout">
 
-        <div>
+        <!-- LEFT CONTENT -->
+
+        <div class="hero-content">
 
           <div class="eyebrow">
             DATA ANALYST | ISLAMABAD, PAKISTAN
           </div>
 
           <h1>Sheryar Khan</h1>
-          </div>
+
+          <p class="role">
+            Data Analyst | Business Intelligence | Data Quality
+          </p>
 
           <p class="intro">
+
             Data Analyst with hands-on experience in data
             analysis, business intelligence, financial
             reporting, and data quality management.
@@ -168,6 +311,7 @@
             DAX, and Power Query. Passionate about transforming
             complex datasets into meaningful insights that
             support business decisions and improve performance.
+
           </p>
 
           <div class="actions">
@@ -188,19 +332,22 @@
 
         </div>
 
-        <!-- Profile Photo -->
+
+        <!-- RIGHT PROFILE CARD -->
+
         <div class="profile-card">
 
           <img
             src="profile-photo.png"
-            alt="Sheryar Khan"
+            alt="Sheryar Khan - Data Analyst"
             class="profile-photo">
 
           <h3>Sheryar Khan</h3>
 
           <p>
-            Data Analyst | Analytics & Reporting | Python | SQL & Power BI Developer | Data Quality & BI | Ex-MTO Al Ghurair
-       
+            Data Analyst | Analytics & Reporting |
+            Python | SQL | Power BI Developer |
+            Data Quality & BI | Ex-MTO Al Ghurair
           </p>
 
         </div>
@@ -210,7 +357,10 @@
     </section>
 
 
-    <!-- Professional Overview -->
+    <!-- ==============================
+         PROFESSIONAL OVERVIEW
+    ============================== -->
+
     <section class="section">
 
       <div class="wrap">
@@ -222,10 +372,12 @@
         <h2>Turning Data Into Meaningful Insights</h2>
 
         <p class="lead">
+
           I work across data analytics, business intelligence,
           financial reporting, and data quality. My focus is
           on delivering accurate analysis, interactive
           dashboards, and actionable business insights.
+
         </p>
 
         <div class="grid">
@@ -281,7 +433,10 @@
     </section>
 
 
-    <!-- Career Overview -->
+    <!-- ==============================
+         CAREER OVERVIEW
+    ============================== -->
+
     <section class="section alt">
 
       <div class="wrap">
@@ -293,34 +448,49 @@
         <h2>Professional Experience</h2>
 
         <p class="lead">
+
           Experience in data quality, procurement analytics,
           business intelligence, data research, and technical
           support.
+
         </p>
 
         <div class="home-highlights">
 
           <div class="info">
+
             <strong>Current Position</strong>
+
             <span>Data Quality Analyst at Motive</span>
+
           </div>
 
+
           <div class="info">
+
             <strong>Previous Position</strong>
+
             <span>MTO – Data Analyst at AL Ghurair</span>
+
           </div>
 
+
           <div class="info">
+
             <strong>Education</strong>
+
             <span>BS Data Science · PAF-IAST · Grade A</span>
+
           </div>
 
         </div>
 
         <div class="actions">
+
           <a class="btn blue" href="experience.html">
             Explore My Experience
           </a>
+
         </div>
 
       </div>
@@ -328,7 +498,10 @@
     </section>
 
 
-    <!-- Featured Project -->
+    <!-- ==============================
+         FEATURED PROJECT
+    ============================== -->
+
     <section class="section">
 
       <div class="wrap">
@@ -340,10 +513,12 @@
         <h2>Video Analysis System</h2>
 
         <p class="lead">
+
           A Python-based video analysis solution supporting
           English and Urdu speech-to-text conversion,
           automated summarization, and keyword-based
           subtitle searching.
+
         </p>
 
         <div class="pillrow">
@@ -357,9 +532,11 @@
         </div>
 
         <div class="actions">
+
           <a class="btn blue" href="projects.html">
             View Project Details
           </a>
+
         </div>
 
       </div>
@@ -367,10 +544,15 @@
     </section>
 
 
-    <!-- Education and Languages -->
+    <!-- ==============================
+         EDUCATION AND LANGUAGES
+    ============================== -->
+
     <section class="section alt">
 
       <div class="wrap two">
+
+        <!-- EDUCATION -->
 
         <div>
 
@@ -404,6 +586,8 @@
         </div>
 
 
+        <!-- LANGUAGES -->
+
         <div>
 
           <div class="kicker">
@@ -415,13 +599,20 @@
           <div class="infos">
 
             <div class="info">
+
               <strong>English</strong>
+
               <span>Professional Working Proficiency</span>
+
             </div>
 
+
             <div class="info">
+
               <strong>Urdu</strong>
+
               <span>Native or Bilingual Proficiency</span>
+
             </div>
 
           </div>
@@ -433,7 +624,10 @@
     </section>
 
 
-    <!-- Contact CTA -->
+    <!-- ==============================
+         CONTACT CTA
+    ============================== -->
+
     <section class="section">
 
       <div class="wrap">
@@ -445,9 +639,11 @@
         <h2>Interested in Working Together?</h2>
 
         <p class="lead">
+
           Feel free to explore my work, professional
           background, and technical skills or connect
           with me for professional opportunities.
+
         </p>
 
         <div class="actions">
@@ -459,8 +655,10 @@
           <a class="btn outline"
              href="https://www.linkedin.com/in/sheryar-khan-865386267/"
              target="_blank"
-             rel="noopener">
+             rel="noopener noreferrer">
+
             Visit LinkedIn ↗
+
           </a>
 
         </div>
@@ -472,7 +670,10 @@
   </main>
 
 
-  <!-- Footer -->
+  <!-- ==============================
+       FOOTER
+  ============================== -->
+
   <footer>
 
     <div class="wrap">
@@ -488,4 +689,5 @@
   </footer>
 
 </body>
+
 </html>
