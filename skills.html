@@ -1,1 +1,334 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Sheryar Khan Data Analyst portfolio"><title>Skills | Sheryar Khan</title><link rel="stylesheet" href="styles.css"></head><body><header><div class="wrap nav"><a class="logo" href="index.html">SHERYAR<b>.</b></a><nav><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="active" href="skills.html">Skills</a><a class="" href="projects.html">Projects</a><a class="" href="courses.html">Courses</a><a class="" href="experience.html">Experience</a><a class="" href="contact.html">Contact</a><a class="linkedin" href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener">LinkedIn ↗</a></nav></div></header><main><section class="page-head"><div class="wrap"><div class="kicker">Capabilities</div><h1>Skills & Tools</h1><p>Technical skills and platforms listed in my resume, organized by area of practice.</p></div></section><section class="section"><div class="wrap"><div class="grid"><article class="card"><div class="ico">DA</div><h3>Data Analysis</h3><div class="pillrow"><span class=\"pill\">Data preprocessing</span><span class=\"pill\">EDA</span><span class=\"pill\">Statistical analysis</span><span class=\"pill\">Data cleaning</span><span class=\"pill\">Data validation</span></div></article><article class="card"><div class="ico">EX</div><h3>Microsoft Excel</h3><div class="pillrow"><span class=\"pill\">Advanced Excel</span><span class=\"pill\">Pivot Tables</span><span class=\"pill\">XLOOKUP</span><span class=\"pill\">VLOOKUP</span><span class=\"pill\">SUMIFS</span><span class=\"pill\">IF functions</span><span class=\"pill\">Reporting automation</span></div></article><article class="card"><div class="ico">BI</div><h3>Power BI & Reporting</h3><div class="pillrow"><span class=\"pill\">Power BI</span><span class=\"pill\">Dashboard development</span><span class=\"pill\">DAX</span><span class=\"pill\">Power Query</span><span class=\"pill\">Calculated columns & measures</span><span class=\"pill\">Data modeling</span><span class=\"pill\">KPI monitoring</span></div></article><article class="card"><div class="ico">DB</div><h3>Databases</h3><div class="pillrow"><span class=\"pill\">SQL</span><span class=\"pill\">MySQL</span><span class=\"pill\">PostgreSQL</span><span class=\"pill\">MongoDB</span></div></article><article class="card"><div class="ico">PY</div><h3>Programming</h3><div class="pillrow"><span class=\"pill\">Python</span><span class=\"pill\">C++</span></div></article><article class="card"><div class="ico">TL</div><h3>Tools & Platforms</h3><div class="pillrow"><span class=\"pill\">SAP</span><span class=\"pill\">Kaggle</span><span class=\"pill\">Google Colab</span><span class=\"pill\">GitHub</span><span class=\"pill\">Visual Studio</span><span class=\"pill\">Microsoft Office</span></div></article></div></div></section></main><footer><div class="wrap"><span>© 2026 Sheryar Khan</span><span>Data Analyst · Islamabad, Pakistan</span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sheryar Khan - Technical Skills in Power BI, DAX, SQL, Python, Advanced Excel, SAP & Data Quality">
+  <meta name="theme-color" content="#0d1e36">
+  <title>Skills &amp; Tools | Sheryar Khan</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #cbd8e6;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(30, 98, 181, 0.2);
+    }
+
+    .skill-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .skill-card.hidden {
+      display: none;
+    }
+
+    .proficiency-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .prof-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prof-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 750;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .prof-top span:last-child {
+      color: var(--blue);
+    }
+
+    .prof-track {
+      height: 8px;
+      background: #e4edf7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prof-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--accent));
+      border-radius: 999px;
+    }
+
+    @media (max-width: 700px) {
+      .proficiency-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="index.html">SHERYAR<b>.</b></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a class="active" href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="courses.html">Courses</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-ext" href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="nav-ext" href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page Header -->
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker">CAPABILITIES &amp; TECH STACK</div>
+        <h1>Skills &amp; Tools</h1>
+        <p>
+          End-to-end technical competencies across Business Intelligence, Data Quality Management,
+          SQL Databases, Python Analytics, and Enterprise Reporting.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Skill Categories -->
+    <section class="section">
+      <div class="wrap">
+
+        <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
+          <button class="filter-btn active" data-filter="all">All Skills (6)</button>
+          <button class="filter-btn" data-filter="bi">BI &amp; Reporting</button>
+          <button class="filter-btn" data-filter="data">Data &amp; Databases</button>
+          <button class="filter-btn" data-filter="tech">Programming &amp; Tools</button>
+        </div>
+
+        <div class="grid" id="skillsGrid">
+
+          <article class="card skill-card" data-cat="bi">
+            <div>
+              <div class="ico">BI</div>
+              <h3>Power BI &amp; Reporting</h3>
+              <p style="font-size:.9rem;margin-bottom:10px;">
+                Interactive executive dashboards, star-schema modeling, and automated KPI tracking.
+              </p>
+              <div class="pillrow">
+                <span class="pill">Power BI</span>
+                <span class="pill">Dashboard Development</span>
+                <span class="pill">DAX</span>
+                <span class="pill">Power Query</span>
+                <span class="pill">Calculated Columns &amp; Measures</span>
+                <span class="pill">Data Modeling</span>
+                <span class="pill">KPI Monitoring</span>
+              </div>
+            </div>
+            <span class="kpi-badge">15+ Executive KPIs Modeled</span>
+          </article>
+
+          <article class="card skill-card" data-cat="bi">
+            <div>
+              <div class="ico">EX</div>
+              <h3>Microsoft Excel</h3>
+              <p style="font-size:.9rem;margin-bottom:10px;">
+                Automated financial trackers, dynamic lookup models, and operational reporting.
+              </p>
+              <div class="pillrow">
+                <span class="pill">Advanced Excel</span>
+                <span class="pill">Pivot Tables</span>
+                <span class="pill">XLOOKUP</span>
+                <span class="pill">VLOOKUP</span>
+                <span class="pill">SUMIFS</span>
+                <span class="pill">IF Functions</span>
+                <span class="pill">Reporting Automation</span>
+              </div>
+            </div>
+            <span class="kpi-badge">40%+ Reporting Time Saved</span>
+          </article>
+
+          <article class="card skill-card" data-cat="data">
+            <div>
+              <div class="ico">DA</div>
+              <h3>Data Analysis &amp; Quality</h3>
+              <p style="font-size:.9rem;margin-bottom:10px;">
+                Rigorous validation pipelines, anomaly detection, and exploratory data analysis.
+              </p>
+              <div class="pillrow">
+                <span class="pill">Data Preprocessing</span>
+                <span class="pill">EDA</span>
+                <span class="pill">Statistical Analysis</span>
+                <span class="pill">Data Cleaning</span>
+                <span class="pill">Data Validation</span>
+                <span class="pill">Variance Analysis</span>
+              </div>
+            </div>
+            <span class="kpi-badge">99.5%+ Validation Accuracy</span>
+          </article>
+
+          <article class="card skill-card" data-cat="data">
+            <div>
+              <div class="ico">DB</div>
+              <h3>Databases &amp; Querying</h3>
+              <p style="font-size:.9rem;margin-bottom:10px;">
+                Relational and NoSQL querying, joins, aggregations, and schema extraction.
+              </p>
+              <div class="pillrow">
+                <span class="pill">SQL</span>
+                <span class="pill">MySQL</span>
+                <span class="pill">PostgreSQL</span>
+                <span class="pill">MongoDB</span>
+              </div>
+            </div>
+            <span class="kpi-badge">Multi-Source ETL &amp; Joins</span>
+          </article>
+
+          <article class="card skill-card" data-cat="tech">
+            <div>
+              <div class="ico">PY</div>
+              <h3>Programming &amp; NLP</h3>
+              <p style="font-size:.9rem;margin-bottom:10px;">
+                Data manipulation, automation scripts, and AI-driven text/audio workflows.
+              </p>
+              <div class="pillrow">
+                <span class="pill">Python</span>
+                <span class="pill">Pandas / NumPy</span>
+                <span class="pill">NLP (Whisper &amp; BART)</span>
+                <span class="pill">Streamlit</span>
+                <span class="pill">C++</span>
+              </div>
+            </div>
+            <span class="kpi-badge">Bilingual AI Video Pipeline</span>
+          </article>
+
+          <article class="card skill-card" data-cat="tech">
+            <div>
+              <div class="ico">TL</div>
+              <h3>Enterprise Tools &amp; Platforms</h3>
+              <p style="font-size:.9rem;margin-bottom:10px;">
+                ERP data extraction, version control, and cloud analytics environments.
+              </p>
+              <div class="pillrow">
+                <span class="pill">SAP</span>
+                <span class="pill">GitHub</span>
+                <span class="pill">Google Colab</span>
+                <span class="pill">Kaggle</span>
+                <span class="pill">Visual Studio</span>
+                <span class="pill">Microsoft Office</span>
+              </div>
+            </div>
+            <span class="kpi-badge">SAP Procurement &amp; Finance</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Tool Proficiency -->
+    <section class="section alt">
+      <div class="wrap">
+        <div class="kicker">CORE STRENGTHS</div>
+        <h2>Primary Analytics Stack</h2>
+        <p class="lead">Daily operational proficiency across core reporting, querying, and data quality tools.</p>
+
+        <div class="proficiency-grid">
+          <div class="prof-item">
+            <div class="prof-top"><span>Power BI, DAX &amp; Power Query</span><span>95%</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:95%"></div></div>
+          </div>
+          <div class="prof-item">
+            <div class="prof-top"><span>Advanced Excel &amp; Reporting Automation</span><span>95%</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:95%"></div></div>
+          </div>
+          <div class="prof-item">
+            <div class="prof-top"><span>Data Validation &amp; Quality Audits</span><span>96%</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:96%"></div></div>
+          </div>
+          <div class="prof-item">
+            <div class="prof-top"><span>SQL (MySQL &amp; PostgreSQL)</span><span>88%</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:88%"></div></div>
+          </div>
+          <div class="prof-item">
+            <div class="prof-top"><span>Python (EDA, Preprocessing &amp; NLP)</span><span>85%</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:85%"></div></div>
+          </div>
+          <div class="prof-item">
+            <div class="prof-top"><span>SAP Data Extraction &amp; Procurement Analytics</span><span>86%</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:86%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Sheryar Khan · Data Analyst · Islamabad, Pakistan</span>
+      <div class="footer-links">
+        <a href="mailto:khan1234sheryar@gmail.com">khan1234sheryar@gmail.com</a>
+        <a href="https://github.com/sheryarkhan21" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sheryar-khan-865386267/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="Sheryar_Khan_Resume.pdf" download>Resume (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        skillCards.forEach(card => {
+          if (filter === 'all' || card.dataset.cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
