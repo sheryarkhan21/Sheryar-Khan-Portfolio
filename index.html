@@ -13,6 +13,15 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
+        /* Animated background */
+    body {
+      background:
+        radial-gradient(circle at 10% 15%, rgba(46, 112, 190, .12), transparent 30%),
+        radial-gradient(circle at 90% 45%, rgba(73, 145, 210, .12), transparent 32%),
+        linear-gradient(135deg, #f4f7fc, #eaf1fa, #f8faff);
+      background-attachment: fixed;
+    }
+    
     .hero-layout {
       display: grid;
       grid-template-columns: 1fr 250px;
@@ -20,6 +29,11 @@
       align-items: center;
     }
 
+       .profile-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      background: rgba(255,255,255,.19);
+    }
+    
     .profile-photo {
       width: 230px;
       height: 260px;
@@ -30,6 +44,20 @@
       box-shadow: 0 15px 40px rgba(0,0,0,0.2);
     }
 
+      .profile-card h3 {
+      color: white;
+      margin: 15px 0 5px;
+    }
+
+     .profile-card p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .about-content {
+      padding: 65px 0;
+    }
+    
     .hero .role {
       font-size: 1.15rem;
       line-height: 1.6;
@@ -57,10 +85,14 @@
         grid-template-columns: 1fr;
       }
 
-      .profile-photo {
-        width: 175px;
-        height: 195px;
-        grid-row: 1;
+    .profile-photo {
+      width: 190px;
+      height: 210px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 18px;
+      border: 4px solid white;
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
       }
 
       .home-highlights {
@@ -152,11 +184,20 @@
         </div>
 
         <!-- Profile Photo -->
-        <div>
+        <div class="profile-card">
+
           <img
             src="profile-photo.png"
-            alt="Sheryar Khan - Data Analyst"
+            alt="Sheryar Khan"
             class="profile-photo">
+
+          <h3>Sheryar Khan</h3>
+
+          <p>
+            Data Analyst | Analytics & Reporting | Python | SQL & Power BI Developer | Data Quality & BI | Ex-MTO Al Ghurair
+       
+          </p>
+
         </div>
 
       </div>
