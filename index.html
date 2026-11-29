@@ -29,7 +29,17 @@
       align-items: center;
     }
 
-       .profile-card:hover {
+    .profile-card {
+      text-align: center;
+      padding: 25px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(12px);
+      transition: transform .35s ease, background .35s ease;
+    }
+    
+     .profile-card:hover {
       transform: translateY(-10px) scale(1.02);
       background: rgba(255,255,255,.19);
     }
@@ -147,11 +157,6 @@
           </div>
 
           <h1>Sheryar Khan</h1>
-
-          <div class="role">
-            Data Analyst | Analytics & Reporting |
-            Python | SQL & Power BI Developer |
-            Data Quality & BI | Ex-MTO Al Ghurair
           </div>
 
           <p class="intro">
